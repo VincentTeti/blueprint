@@ -38,8 +38,8 @@ Plan result: about 43 resources to add.
 | Public HTTP on the load balancer (CKV_AWS_260) | A public website needs it until HTTPS is added |
 | Web server rule flagged for port 80 (CKV_AWS_260) | Source is the load balancer security group, not the internet; likely a false positive |
 | Deletion protection off (CKV_AWS_150) | The lab must be destroyable |
-| HTTP listener, TLS version, no redirect, HTTP to targets (CKV_AWS_2, CKV_AWS_103, CKV2_AWS_20, CKV_AWS_378) | No domain or certificate yet; HTTPS is a stretch goal |
-| ALB access logs, WAF (CKV_AWS_91, CKV2_AWS_28) | Stretch goals |
+| HTTP listener, TLS version, no redirect, HTTP to targets (CKV_AWS_2, CKV_AWS_103, CKV2_AWS_20, CKV_AWS_378) | No domain or certificate yet |
+| ALB access logs, WAF (CKV_AWS_91, CKV2_AWS_28) | Stretch|
 | KMS key on the log group (CKV_AWS_158) | Default encryption is enough for the lab |
 
 ## How to run it
