@@ -1,5 +1,5 @@
 resource "aws_cloudwatch_log_group" "flow" {
-  #checkov:skip=CKV_AWS_158:Default encryption is enough for the lab; customer-managed KMS key is a stretch goal
+  #checkov:skip=CKV_AWS_158:Default encryption is enough for the lab
   name              = "/citadel/vpc-flow"
   retention_in_days = 365
 }
