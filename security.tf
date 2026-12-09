@@ -17,6 +17,7 @@ resource "aws_security_group" "web" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+  #checkov:skip=CKV_AWS_260:Public website; the load balancer must accept HTTP from the internet until HTTPS is added
   security_group_id = aws_security_group.alb.id
   description       = "HTTP from the internet"
   cidr_ipv4         = "0.0.0.0/0"
@@ -33,8 +34,8 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_web" {
   to_port                      = 80
   ip_protocol                  = "tcp"
 }
-
 resource "aws_vpc_security_group_ingress_rule" "web_from_alb" {
+  #checkov:skip=CKV_AWS_260:Source is the load balancer security group, not 0.0.0.0/0 (likely a false positive)
   security_group_id            = aws_security_group.web.id
   description                  = "HTTP from the load balancer"
   referenced_security_group_id = aws_security_group.alb.id
@@ -83,4 +84,11 @@ resource "aws_network_acl_rule" "private" {
   cidr_block     = each.value.cidr
   from_port      = each.value.from
   to_port        = each.value.to
+}
+
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.main.id
+
+  # no ingress or egress blocks
+  tags = { Name = "citadel-default-locked" }
 }

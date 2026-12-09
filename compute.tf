@@ -38,7 +38,7 @@ resource "aws_instance" "web" {
   iam_instance_profile        = aws_iam_instance_profile.web.name
   associate_public_ip_address = false
   ebs_optimized               = true
-  monitoring                  = false
+  monitoring                  = true
 
   user_data                   = file("${path.module}/user-data.sh")
   user_data_replace_on_change = true
