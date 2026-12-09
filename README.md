@@ -2,7 +2,7 @@
 
 The network from my AWS Citadel project, rebuilt as Terraform code and scanned with Checkov before anything is created. It needs no AWS account: by default Terraform only previews with fake credentials.
 
-## What it builds
+#What it builds
 
 ```
 Internet
@@ -22,7 +22,7 @@ VPC Flow Logs -> CloudWatch
 
 Plan result: about 43 resources to add.
 
-## Security scan (Checkov)
+#Security scan (Checkov)
 
 | | Passed | Failed | Skipped |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Plan result: about 43 resources to add.
 | ALB access logs, WAF (CKV_AWS_91, CKV2_AWS_28) | Stretch goals |
 | KMS key on the log group (CKV_AWS_158) | Default encryption is enough for the lab |
 
-## How to run it
+#How to run it
 
 ```bash
 terraform init
@@ -53,7 +53,7 @@ checkov -d . --framework terraform
 
 Switches: `-var enable_nat=false` and `-var enable_alb=false` remove the two parts that bill by the hour. To use real AWS, set `-var offline=false` and give a real `ami_id`.
 
-## Limits
+#Limits
 
 - Offline planning only previews; nothing here has been applied to a real account.
 - The load balancer uses HTTP only. Production would need HTTPS.
