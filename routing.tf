@@ -38,7 +38,7 @@ resource "aws_route_table_association" "private" {
 }
 
 # NAT gateway: lets private servers reach out, and nothing reach in.
-# It bills by the hour, so it can be switched off with enable_nat = false.
+# It bills by the hour, disable with enable_nat = false.
 resource "aws_eip" "nat" {
   count  = var.enable_nat ? 1 : 0
   domain = "vpc"
