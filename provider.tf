@@ -1,7 +1,7 @@
 provider "aws" {
   region = var.region
 
-  # Offline mode: lets "terraform plan" run with no AWS account at all.
+  # Offline mode
   access_key                  = var.offline ? "mock" : null
   secret_key                  = var.offline ? "mock" : null
   skip_credentials_validation = var.offline
