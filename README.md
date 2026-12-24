@@ -1,6 +1,6 @@
 # Project Blueprint
 
-The network from my AWS Citadel project, rebuilt as Terraform code and scanned with Checkov before anything is created. It needs no AWS account: by default Terraform only previews with fake credentials.
+The network from my AWS Citadel project (not published), rebuilt as Terraform code and scanned with Checkov before anything is created. It needs no AWS account: by default Terraform only previews with fake credentials.
 
 ## What it builds
 
@@ -31,7 +31,6 @@ Plan result: about 43 resources to add.
 
 **Fixed:** locked down the default security group, raised log retention to 365 days, enabled detailed monitoring.
 
-*Accepted, with the reason written next to each one in the code (`#checkov:skip`):*
 
 | Finding | Reason |
 |---|---|
